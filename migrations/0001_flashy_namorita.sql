@@ -1,0 +1,1 @@
+DROP TABLE "auth"."audit_logs" CASCADE;

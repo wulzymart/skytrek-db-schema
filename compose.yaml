@@ -1,0 +1,18 @@
+services:
+  db-schema:
+    container_name: db-schema
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    working_dir: /app
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - bun-cache:/root/.cache/bun
+    env_file:
+      - .env.dev
+    entrypoint: ["sh", "-c"]
+    command: ["bun dev"]
+volumes:
+  bun-cache:
+    external: true
